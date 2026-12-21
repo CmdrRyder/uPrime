@@ -69,7 +69,7 @@ When files from different datasets and supported formats are loaded, the viewer 
 
 ![Example results from the ten analysis modules for pipe-expansion PIV data. Field maps (a–g) are mirrored so the flow runs left to right and shown without axes or colour bars; (h) is the anisotropy invariant map.\label{fig:modules}](uprime_modules.png)
 
-An automated `pytest` suite runs in continuous integration on Windows, macOS, and Linux. The v0.9.2 suite includes 68 tests. Synthetic fields with known analytical properties test Reynolds stresses, POD energy, and DMD frequencies. Further tests cover loader consistency across formats and grid orientations, invalid-vector handling, and GUI smoke tests. The public sample dataset [@uPrime_data_2026] contains 100 snapshots of stereoscopic 2D3C data and 200 snapshots of time-resolved planar 2D2C data.
+An automated `pytest` suite runs in continuous integration on Windows, macOS, and Linux. The v0.9.3 suite includes 171 tests. Synthetic fields with known analytical properties test Reynolds stresses, POD energy, and DMD frequencies. Further tests cover loader consistency across formats and grid orientations, invalid-vector handling, and GUI smoke tests. The public sample dataset [@uPrime_data_2026] contains 100 snapshots of stereoscopic 2D3C data and 200 snapshots of time-resolved planar 2D2C data.
 
 The `uprime-piv` package supports Python 3.10 and later on Windows, macOS, and Linux. Users install it from PyPI and launch the interface with `uprime`; numerical routines are available through `uprime.core`. Native DaVis `.vc7` and `.vec` input is optional and requires the separately licensed `lvpyio` package. The optional `fft` extra installs pyFFTW for the FFT-based three-dimensional spatial spectrum. Analysis modules export figures as PNG, PDF, or SVG and numerical results as CSV or Tecplot ASCII. Python routines also return NumPy arrays. uPrime is released under the GNU General Public License v3.0. The [project website](https://cmdrryder.github.io/uPrime/) provides the manual, API reference, and examples; the [source repository](https://github.com/CmdrRyder/uPrime) hosts the code and issue tracker.
 
@@ -79,7 +79,7 @@ uPrime grew from MATLAB analysis routines developed in the Transient Fluid Mecha
 
 For a cross-implementation check, results from the pipe-expansion dataset were recomputed with the Python implementation and compared with the laboratory's MATLAB scripts. The protrusion results were also cross-checked against MATLAB calculations. These comparisons test consistency between implementations rather than providing independent experimental validation.
 
-uPrime has been developed openly since April 2026. The v0.9.2 package is distributed through PyPI and archived on Zenodo [@uPrime_2026]. Public sample data support evaluation of the workflow, and the project has received external contributions to FFT support, documentation, and testing.
+uPrime has been developed openly since April 2026. The v0.9.3 package is distributed through PyPI and archived on Zenodo [@uPrime_2026]. Public sample data support evaluation of the workflow, and the project has received external contributions to FFT support, documentation, and testing.
 
 # AI usage disclosure
 
