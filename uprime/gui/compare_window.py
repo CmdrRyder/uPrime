@@ -767,7 +767,9 @@ class Field2DTab(PickerMixin, QWidget):
 
         scale_grp = QGroupBox("Color scale")
         sg = QVBoxLayout(scale_grp)
-        sg.addWidget(QLabel("Shared across tiles by default. Override one tile:"))
+        lbl_shared = QLabel("Shared across tiles by default. Override one tile:")
+        lbl_shared.setWordWrap(True)
+        sg.addWidget(lbl_shared)
         ov = QHBoxLayout()
         self.ov_tile = QComboBox()
         ov.addWidget(self.ov_tile, stretch=1)

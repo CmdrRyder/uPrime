@@ -34,6 +34,7 @@ from matplotlib.path import Path as MplPath
 
 from scipy import ndimage
 
+from uprime.core.transform import move_mask_layers
 from uprime.gui.arrow_toolbar import DrawAwareToolbar
 
 
@@ -966,6 +967,11 @@ class MaskWindow(QDialog):
         ds["MASK"]       = ds["MASK_LOADED"] & ~drawn
         ds["valid"]      = ds["MASK"]
         ds["valid_frac"] = ds["MASK"].astype(np.float32)
+        ds["mask_layers"] = [
+            {k: v for k, v in layer.items() if k != "computed_mask"}
+            for layer in self.mask_layers]
+        if self.main_win is not None:
+            self.main_win._plot_field()
 
     def _remove_layer(self, idx):
         if 0 <= idx < len(self.mask_layers):
@@ -1187,6 +1193,21 @@ class MaskWindow(QDialog):
             ds["MASK"]       = ds["MASK_LOADED"] & ~drawn
             ds["valid"]      = ds["MASK"]
             ds["valid_frac"] = ds["MASK"].astype(np.float32)
+
+    # -----------------------------------------------------------------------
+    # Dataset transformed while this window is open
+    # -----------------------------------------------------------------------
+
+    def on_dataset_transformed(self, entry):
+        """Follow a shift or mirror. A rotation leaves the shapes in place."""
+        self._cancel_drawing()
+        move_mask_layers(self.mask_layers, entry)
+        for layer in self.mask_layers:
+            layer["computed_mask"] = self._compute_mask_for_layer(
+                layer["shape"], verts=layer["vertices"],
+                center=layer["center"], radii=layer["radii"],
+                mode=layer["mode"], snap=layer["snap"])
+        self._draw_background()
 
     # -----------------------------------------------------------------------
     # Toolbar active guard  (mirrors PickerMixin._toolbar_active)

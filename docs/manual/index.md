@@ -35,7 +35,7 @@ _Turbulence is complex. Analysis shouldn\'t be._
 :class: up-badges
 
 ![License](https://img.shields.io/badge/license-GPLv3-blue)
-![Version](https://img.shields.io/badge/version-0.9.2-blue)
+![Version](https://img.shields.io/badge/version-0.9.3-blue)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 [![PyPI](https://img.shields.io/pypi/v/uprime-piv)](https://pypi.org/project/uprime-piv/)
 :::
@@ -57,7 +57,7 @@ then run `uprime`
 :::{div}
 :class: up-buttons
 
-{button}`Download v0.9.2 <https://github.com/CmdrRyder/uPrime/releases/latest>`
+{button}`Download v0.9.3 <https://github.com/CmdrRyder/uPrime/releases/latest>`
 {button}`View on GitHub <https://github.com/CmdrRyder/uPrime>`
 {button}`DOI <https://doi.org/10.5281/zenodo.19376184>`
 {button}`Manual (PDF) <https://cmdrryder.github.io/uPrime/docs/Manual.pdf>`
@@ -194,9 +194,23 @@ Overlay earlier results from CSV, with per-case styling and export.
 
 ## What's new
 
-:::{dropdown} What's new in v0.9.2
+:::{dropdown} What's new in v0.9.3
 :open:
 :class: up-news
+
+- **Mask Editor opens again**: its button did nothing in v0.6.1 to v0.9.2.
+- **Masks and Transform / Align work together**: shift and mirror move a drawn
+  mask with the data, rotation leaves the mask in place. Transform first, then
+  mask.
+- **Undo and Reset are kept** after the Mask Editor is closed and reopened.
+- **Larger text sizes are supported**: buttons and panels adapt when the system
+  font is enlarged, for example Windows text size at 150%.
+:::
+
+::::{dropdown} Previous releases
+:class: up-news
+
+**v0.9.2** (2026-11-11)
 
 - **`uprime-piv` command alias**: the command can now be typed as the
   package name, `uprime-piv`, as well as `uprime`. An existing 0.9.1
@@ -209,10 +223,6 @@ Overlay earlier results from CSV, with per-case styling and export.
   frozen into each PyPI release keeps working if files move.
 - **PyPI documentation link** now opens the user manual.
 - **CI actions on Node 24**, replacing versions GitHub flagged as deprecated.
-:::
-
-::::{dropdown} Previous releases
-:class: up-news
 
 **v0.9.1** (2026-11-11)
 

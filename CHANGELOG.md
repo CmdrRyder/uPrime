@@ -4,6 +4,42 @@ All notable changes to uPrime are documented here.
 
 ---
 
+## [0.9.3] - 2026-12-21
+
+Repairs the Mask Editor and makes the interface usable at larger system text
+sizes. Results of analyses run without a drawn mask are unchanged.
+
+### Fixed
+- **Mask Editor did not open** — its button did nothing, with no error message,
+  in every release from v0.6.1 to v0.9.2. The two lines that open the window
+  had been left commented out.
+- **Undo, Reset and layer removal were lost on reopening** — closing and
+  reopening the Mask Editor silently brought the old mask back. The main plot
+  now also refreshes straight away.
+- **Mask jumped or vanished after a transform** — after a shift or mirror,
+  reopening the Mask Editor re-applied the shapes at their old coordinates.
+  The shapes now follow shift and mirror.
+- **Mask drawn on a snapshot subset was lost** when the full dataset was
+  restored. It is now kept, unless the data was transformed in between.
+- **Button text cut off at larger text sizes** — with the system font enlarged,
+  for example Windows text size at 150%, the sidebar and many buttons lost part
+  of their text. Panels now widen to fit, and text that still does not fit is
+  made smaller (`uprime/gui/text_fit.py`). Nothing changes at the normal size.
+
+### Changed
+- **Rotation leaves the mask in place, by design** — the mask is never rotated
+  or resampled, so its edges stay sharp and a straight edge can serve as the
+  reference for the rotation. The Transform window now shows a note when a
+  drawn mask is active. Recommended order: transform first, then mask.
+- **An open Mask Editor closes** when a new dataset is loaded or the full
+  dataset is restored, so it cannot edit data that is no longer shown.
+
+### Added
+- Tests for the Mask Editor button, masks combined with transforms, and button
+  text at 125%, 150% and 200% font size.
+
+---
+
 ## [0.9.2] - 2026-11-11
 
 Housekeeping after the PyPI launch: clearer install instructions, a

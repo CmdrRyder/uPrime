@@ -33,9 +33,9 @@ def _read_version():
     here = os.path.dirname(os.path.abspath(__file__))
     try:
         with open(os.path.join(here, "uprime", "version.txt"), encoding="utf-8") as f:
-            return f.read().strip() or "0.9.2"
+            return f.read().strip() or "0.9.3"
     except OSError:
-        return "0.9.2"
+        return "0.9.3"
 
 
 def _module_available(name):

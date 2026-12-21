@@ -14,7 +14,17 @@ apply_rotation(dataset, angle_deg, method, chunk_size)
 apply_shift(dataset, dx_mm, dy_mm)
     Translate the coordinate origin. Pure subtraction, zero extra memory.
 
-Both functions append an entry to dataset["transform_log"] for status display.
+apply_mirror_x(dataset) / apply_mirror_y(dataset)
+    Flip the dataset left-right / top-bottom.
+
+All of them append an entry to dataset["transform_log"] for status display.
+
+Masks
+-----
+Shift and mirror carry the mask with the data, including the shapes drawn in
+the Mask Editor (dataset["mask_layers"]). Rotation leaves the mask exactly as
+it is: resampling it would distort its edges, and a straight mask edge may be
+the reference the user is aligning to. Transform first, then mask.
 
 Memory strategy for rotation
 -----------------------------
@@ -28,13 +38,48 @@ from scipy.interpolate import RegularGridInterpolator
 
 
 # ---------------------------------------------------------------------------
+# Shapes drawn in the Mask Editor
+# ---------------------------------------------------------------------------
+
+def move_mask_layers(layers, entry):
+    """
+    Move drawn mask shapes to follow one transform_log entry.
+
+    Shift and mirror move the points. Rotation changes nothing, on purpose.
+    New lists are assigned, so layer dicts that share points stay independent.
+    """
+    kind = entry["type"]
+    if kind == "shift":
+        dx, dy = entry["dx"], entry["dy"]
+        def move(p): return [p[0] - dx, p[1] - dy]
+    elif kind == "mirror_x":
+        def move(p): return [-p[0], p[1]]
+    elif kind == "mirror_y":
+        def move(p): return [p[0], -p[1]]
+    else:
+        return
+    for layer in layers:
+        if layer.get("vertices") is not None:
+            layer["vertices"] = [move(p) for p in layer["vertices"]]
+        if layer.get("center") is not None:
+            layer["center"] = move(layer["center"])
+
+
+def _log_transform(dataset, entry):
+    """Record a transform and keep the drawn mask shapes in step with it."""
+    dataset.setdefault("transform_log", [])
+    dataset["transform_log"].append(entry)
+    move_mask_layers(dataset.get("mask_layers") or [], entry)
+
+
+# ---------------------------------------------------------------------------
 # Rotation
 # ---------------------------------------------------------------------------
 
 def apply_rotation(dataset, angle_deg, method="linear", chunk_size=200,
                    progress_callback=None):
     """
-    Rotate the PIV dataset in-place.
+    Rotate the PIV dataset in-place. The mask is left as it is.
 
     Parameters
     ----------
@@ -215,8 +260,7 @@ def apply_shift(dataset, dx_mm, dy_mm):
     dataset["x"] -= np.float32(dx_mm)
     dataset["y"] -= np.float32(dy_mm)
 
-    dataset.setdefault("transform_log", [])
-    dataset["transform_log"].append({
+    _log_transform(dataset, {
         "type" : "shift",
         "dx"   : float(dx_mm),
         "dy"   : float(dy_mm),
@@ -248,8 +292,7 @@ def apply_mirror_x(dataset):
     dataset["MASK_LOADED"] = np.ascontiguousarray(np.flip(dataset["MASK_LOADED"], axis=1))
     dataset["valid"]       = dataset["MASK"]   # keep 2D alias in sync
 
-    dataset.setdefault("transform_log", [])
-    dataset["transform_log"].append({"type": "mirror_x"})
+    _log_transform(dataset, {"type": "mirror_x"})
 
 
 def apply_mirror_y(dataset):
@@ -273,8 +316,7 @@ def apply_mirror_y(dataset):
     dataset["MASK_LOADED"] = np.ascontiguousarray(np.flip(dataset["MASK_LOADED"], axis=0))
     dataset["valid"]       = dataset["MASK"]   # keep 2D alias in sync
 
-    dataset.setdefault("transform_log", [])
-    dataset["transform_log"].append({"type": "mirror_y"})
+    _log_transform(dataset, {"type": "mirror_y"})
 
 
 # ---------------------------------------------------------------------------

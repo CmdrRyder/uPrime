@@ -303,6 +303,36 @@ class TestGUISmoke:
         assert win.isVisible()
         win.close()
 
+    def test_mask_editor_button_opens_and_reset_persists(self, qapp, dataset, monkeypatch):
+        from PyQt6.QtWidgets import QMessageBox
+        from uprime.gui.main_window import MainWindow
+        from uprime.gui.mask_window import MaskWindow
+        yes = QMessageBox.StandardButton.Yes
+        monkeypatch.setattr(QMessageBox, "information", lambda *a, **k: None)
+        monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: yes)
+        win = MainWindow()
+        monkeypatch.setattr(win, "_plot_field", lambda *a, **k: None)
+        win.dataset = dataset
+        win.btn_masking.click()
+        assert win._windows and isinstance(win._windows[-1], MaskWindow)
+        ed = win._windows[-1]
+        verts = [[2, 2], [6, 2], [6, 5], [2, 5]]
+        ed.mask_layers.append({
+            "shape": "rectangle", "vertices": verts, "center": None,
+            "radii": None, "mode": "inside", "snap": "conservative",
+            "color": "#e74c3c",
+            "computed_mask": ed._compute_mask_for_layer(
+                "rectangle", verts=verts, center=None, radii=None,
+                mode="inside", snap="conservative")})
+        ed._apply_to_session()
+        assert dataset["MASK"].sum() < dataset["MASK_LOADED"].sum()
+        ed._reset_masks()
+        ed.close()
+        win.btn_masking.click()          # reopening must not revive the mask
+        assert np.array_equal(dataset["MASK"], dataset["MASK_LOADED"])
+        win._windows[-1].close()
+        win.close()
+
     def test_reynolds_window_opens(self, qapp, dataset):
         from uprime.gui.reynolds_window import ReynoldsWindow
         win = ReynoldsWindow(dataset)

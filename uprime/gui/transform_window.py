@@ -153,6 +153,18 @@ class TransformWindow(PickerMixin, QWidget):
         warn.setWordWrap(True)
         ll.addWidget(warn)
 
+        # Shown only when shapes from the Mask Editor are applied
+        self.lbl_mask_note = QLabel(
+            "\u25cf  A drawn mask is active. Rotation turns the data only and "
+            "leaves the mask in place. Shift and mirror move the mask with the "
+            "data. Best order: transform first, then mask.")
+        self.lbl_mask_note.setStyleSheet(
+            "color:#856404; font-size:11px; background:#FFF3CD;"
+            "padding:5px; border-left:3px solid #856404; border-radius:2px;")
+        self.lbl_mask_note.setWordWrap(True)
+        self.lbl_mask_note.setVisible(bool(self.dataset.get("mask_layers")))
+        ll.addWidget(self.lbl_mask_note)
+
         ll.addWidget(_hline())
 
         # ----------------------------------------------------------------

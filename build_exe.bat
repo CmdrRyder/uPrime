@@ -1,6 +1,6 @@
 @echo off
 REM ============================================================
-REM  build_exe.bat -- uPrime v0.9.2  (PUBLIC build)
+REM  build_exe.bat -- uPrime v0.9.3  (PUBLIC build)
 REM  Builds a single-file windowed executable via PyInstaller
 REM  Target: Python 3.11
 REM  Usage:  double-click or run from project root
@@ -22,7 +22,12 @@ REM    PIL/Pillow  -- collect-all (image handling)
 REM    openpyxl    -- hidden-import (optional .xlsx reading in Compare
 REM                   Cases; harmless warning if openpyxl is absent)
 REM
-REM  New in v0.9.2 (public build):
+REM  New in v0.9.3 (public build):
+REM    - Mask Editor opens again (its button did nothing since v0.6.1).
+REM    - Masks stay consistent with Transform / Align.
+REM    - Button text stays readable at larger Windows text sizes.
+REM
+REM  Carried from v0.9.2 (public build):
 REM    - uprime-piv is installed as an alias of the uprime command for pip
 REM      users. This exe is unaffected: it is launched directly.
 REM    - Housekeeping: release-only PyPI publishing, CI actions on Node 24.
@@ -99,7 +104,7 @@ python -m pip install pyinstaller --quiet
 pyinstaller ^
     --onefile ^
     --windowed ^
-    --name uPrime_v0.9.2 ^
+    --name uPrime_v0.9.3 ^
     --add-data "uprime/assets;assets" ^
     --add-data "uprime/version.txt;." ^
     --collect-all matplotlib ^
@@ -170,6 +175,6 @@ echo.
 if errorlevel 1 (
     echo BUILD FAILED. Check output above.
 ) else (
-    echo BUILD COMPLETE: dist\uPrime_v0.9.2.exe
+    echo BUILD COMPLETE: dist\uPrime_v0.9.3.exe
 )
 pause

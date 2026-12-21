@@ -96,7 +96,7 @@ from uprime.gui.mean_convergence_tab import MeanConvergenceWindow
 from uprime.gui.compare_window import CompareWindow
 
 
-def _read_app_version(default="0.9.2"):
+def _read_app_version(default="0.9.3"):
     """Return the app version string from version.txt (single source of truth).
 
     Handles both a normal source checkout and a PyInstaller bundle
@@ -1164,6 +1164,7 @@ class MainWindow(PickerMixin, QMainWindow):
         self.loader_thread.start()
 
     def _on_load_finished(self, dataset):
+        self._close_mask_editors()
         self.dataset = dataset
         self.progress_bar.setVisible(False)
         self.btn_load.setEnabled(True)
@@ -1384,7 +1385,14 @@ class MainWindow(PickerMixin, QMainWindow):
     def _on_restore_full_dataset(self):
         if self._full_dataset is None:
             return
-        self.dataset = self._full_dataset
+        # Keep a mask drawn on the subset, unless the grid has moved since
+        sub, full = self.dataset, self._full_dataset
+        if (sub.get("transform_log") or []) == (full.get("transform_log") or []):
+            for key in ("MASK", "valid", "valid_frac", "mask_layers"):
+                if key in sub:
+                    full[key] = sub[key]
+        self._close_mask_editors()
+        self.dataset = full
         self._full_dataset = None
         self.btn_restore_full.setVisible(False)
         self._update_ribbon()
@@ -1872,8 +1880,15 @@ class MainWindow(PickerMixin, QMainWindow):
 
     def _run_masking(self):
         if not self._check_data(): return
-        # win = MaskWindow(self.dataset, main_window=self)
-        # self._open_window(win)
+        from uprime.gui.mask_window import MaskWindow
+        self._open_window(MaskWindow(self.dataset, main_window=self))
+
+    def _close_mask_editors(self):
+        """Close editors still tied to a dataset that is being replaced."""
+        from uprime.gui.mask_window import MaskWindow
+        for win in self._windows:
+            if isinstance(win, MaskWindow):
+                win.close()
 
     def _run_transform(self):
         if not self._check_data(): return
@@ -1891,6 +1906,12 @@ class MainWindow(PickerMixin, QMainWindow):
             self.lbl_transform_status.setText(
                 f"Data transformed:  {status}")
             self.transform_strip.setVisible(True)
+        # Keep an open Mask Editor in step with the new coordinates
+        from uprime.gui.mask_window import MaskWindow
+        log = self.dataset.get("transform_log")
+        for win in self._windows:
+            if log and isinstance(win, MaskWindow) and win.isVisible():
+                win.on_dataset_transformed(log[-1])
         # Refresh main plot with transformed data
         self._plot_field()
 
@@ -2072,7 +2093,8 @@ class MainWindow(PickerMixin, QMainWindow):
         doi_row.setSpacing(4)
         doi_box = QLineEdit("https://doi.org/10.5281/zenodo.19376184")
         doi_box.setReadOnly(True)
-        doi_box.setMinimumWidth(340)
+        doi_box.setMinimumWidth(max(340, 16 + doi_box.fontMetrics()
+                                    .horizontalAdvance(doi_box.text())))
         doi_box.setAlignment(Qt.AlignmentFlag.AlignCenter)
         doi_box.setStyleSheet("border: none; background: transparent; color: palette(text);")
         doi_box.home(False)

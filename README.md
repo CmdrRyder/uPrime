@@ -11,12 +11,12 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="uprime/assets/logo_dark.png">
     <source media="(prefers-color-scheme: light)" srcset="uprime/assets/logo.png">
-    <img src="https://github.com/CmdrRyder/uPrime/raw/v0.9.2/uprime/assets/logo.png" width="200">
+    <img src="https://github.com/CmdrRyder/uPrime/raw/v0.9.3/uprime/assets/logo.png" width="200">
   </picture>
 </p>
 
 <p align="center">
-  <img src="https://github.com/CmdrRyder/uPrime/raw/v0.9.2/docs/images/gui_v08.png" width="855">
+  <img src="https://github.com/CmdrRyder/uPrime/raw/v0.9.3/docs/images/gui_v08.png" width="855">
 </p>
 
 **uPrime** is a standalone desktop application for post-processing and turbulence analysis of velocity field data from PIV and CFD. It provides a unified graphical interface covering the full range of standard turbulence diagnostics — from Reynolds stresses to DMD — without requiring any scripting or programming knowledge.
@@ -162,19 +162,19 @@ uprime
 ### Reynolds Stress
 
 <p align="center">
-  <img src="https://github.com/CmdrRyder/uPrime/raw/v0.9.2/docs/images/reynolds.png" width="600">
+  <img src="https://github.com/CmdrRyder/uPrime/raw/v0.9.3/docs/images/reynolds.png" width="600">
 </p>
 
 ### Space-Time Spectra
 
 <p align="center">
-  <img src="https://github.com/CmdrRyder/uPrime/raw/v0.9.2/docs/images/spectra.png" width="600">
+  <img src="https://github.com/CmdrRyder/uPrime/raw/v0.9.3/docs/images/spectra.png" width="600">
 </p>
 
 ### Vortex Identification
 
 <p align="center">
-  <img src="https://github.com/CmdrRyder/uPrime/raw/v0.9.2/docs/images/vortex.png" width="600">
+  <img src="https://github.com/CmdrRyder/uPrime/raw/v0.9.3/docs/images/vortex.png" width="600">
 </p>
 
 ---
@@ -252,15 +252,15 @@ Both datasets load directly into uPrime without any configuration.
 
 ## 📘 Documentation
 
-📄 [uPrime User Manual (PDF)](https://github.com/CmdrRyder/uPrime/blob/v0.9.2/docs/Manual.pdf)
+📄 [uPrime User Manual (PDF)](https://github.com/CmdrRyder/uPrime/blob/v0.9.3/docs/Manual.pdf)
 
 Covers all modules with governing equations, step-by-step instructions, and references.
 
-🐍 [`uprime.core` API reference](https://github.com/CmdrRyder/uPrime/blob/v0.9.2/docs/API.md)
+🐍 [`uprime.core` API reference](https://github.com/CmdrRyder/uPrime/blob/v0.9.3/docs/API.md)
 
 For scripting uPrime without the GUI: data conventions, every public function
 grouped by task, and what each one returns.
-[`examples/core_api_example.py`](https://github.com/CmdrRyder/uPrime/blob/v0.9.2/examples/core_api_example.py) is a runnable
+[`examples/core_api_example.py`](https://github.com/CmdrRyder/uPrime/blob/v0.9.3/examples/core_api_example.py) is a runnable
 starting point that checks itself against an analytically known field.
 
 ---
@@ -281,7 +281,7 @@ Tests run headlessly (Agg backend + offscreen Qt) with no real `.dat` files requ
 
 ## 🧠 Development Status
 
-uPrime is under active development (**v0.9.2**).
+uPrime is under active development (**v0.9.3**).
 Core analysis modules are stable. Performance and usability improvements ongoing.
 
 ---
@@ -303,7 +303,7 @@ Core analysis modules are stable. Performance and usability improvements ongoing
 
 If uPrime contributes to your research, please cite:
 
-> Jibu Tom Jose, & Ram, O. (2026). *uPrime: Open-source software for velocity field and turbulence analysis from PIV and CFD data*. TFML, Technion (v0.9.2). Zenodo.
+> Jibu Tom Jose, & Ram, O. (2026). *uPrime: Open-source software for velocity field and turbulence analysis from PIV and CFD data*. TFML, Technion (v0.9.3). Zenodo.
 > https://doi.org/10.5281/zenodo.19376184
 
 ---
